@@ -1,6 +1,6 @@
 modLoader="lowcodefml"
 loaderVersion="[47,48)"
-license="All Rights Reserved; see THIRD_PARTY_NOTICES for third-party code"
+license="MIT"
 
 [[mods]]
 modId="fcitx5imex"

@@ -4,6 +4,10 @@ jar {
     manifest.attributes('Automatic-Module-Name': 'cn.howxu.fcitx5imex.bootstrap')
     duplicatesStrategy = DuplicatesStrategy.FAIL
     subprojects.each { adapter -> from adapter.sourceSets.main.output }
+    // Launchers read the outer JAR; Forge loads the embedded Common mod.
+    from(project(':common').tasks.named('processResources')) {
+        include 'META-INF/mods.toml'
+    }
     into('META-INF/jar-jar') {
         from project(':common').tasks.named('jar')
         rename { 'Fcitx5IMEx-Common.jar' }
