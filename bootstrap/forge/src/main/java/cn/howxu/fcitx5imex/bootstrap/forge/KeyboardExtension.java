@@ -1,28 +1,23 @@
 package cn.howxu.fcitx5imex.bootstrap.forge;
 
-import cpw.mods.modlauncher.api.ITransformer;
-import cpw.mods.modlauncher.api.ITransformerVotingContext;
-import cpw.mods.modlauncher.api.TransformerVoteResult;
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.*;
-
-import java.util.Set;
+import org.spongepowered.asm.mixin.MixinEnvironment;
+import org.spongepowered.asm.mixin.transformer.ext.IExtension;
+import org.spongepowered.asm.mixin.transformer.ext.ITargetClassContext;
 
 import static org.objectweb.asm.Opcodes.*;
 
-public final class KeyboardTransformer implements ITransformer<ClassNode> {
+public final class KeyboardExtension implements IExtension {
+    private static final String TARGET = "net/minecraft/client/KeyboardHandler";
     private static final String HOOKS = "cn/howxu/fcitx5imex/InputHooks";
     private static final String BRIDGE = "fcitx5imex$commit";
     private static final System.Logger LOG = System.getLogger("fcitx5imex");
 
-    @Override public Set<Target> targets() {
-        return Set.of(Target.targetClass("net.minecraft.client.KeyboardHandler"));
-    }
-
-    @Override public TransformerVoteResult castVote(ITransformerVotingContext context) {
-        return TransformerVoteResult.YES;
-    }
+    @Override public boolean checkActive(MixinEnvironment environment) { return true; }
+    @Override public void postApply(ITargetClassContext context) {}
+    @Override public void export(MixinEnvironment environment, String name, boolean force, ClassNode node) {}
 
     private static MethodNode find(ClassNode owner, String name, String srg, String desc) {
         var methods = owner.methods.stream().filter(m -> (m.name.equals(name) || m.name.equals(srg))
@@ -30,13 +25,15 @@ public final class KeyboardTransformer implements ITransformer<ClassNode> {
         return methods.size() == 1 ? methods.get(0) : null;
     }
 
-    @Override public ClassNode transform(ClassNode owner, ITransformerVotingContext context) {
+    @Override public void preApply(ITargetClassContext context) {
+        var owner = context.getClassNode();
+        if (!TARGET.equals(owner.name)) return;
         var setup = find(owner, "setup", "m_90887_", "(J)V");
         var key = find(owner, "keyPress", "m_90893_", "(JIIII)V");
         var chr = find(owner, "charTyped", "m_90889_", "(JII)V");
         if (setup == null || key == null || chr == null || owner.methods.stream().anyMatch(m -> m.name.equals(BRIDGE))) {
             LOG.log(System.Logger.Level.WARNING, "KeyboardHandler layout not recognized or already transformed");
-            return owner;
+            return;
         }
 
         var filter = arguments(4);
@@ -85,7 +82,6 @@ public final class KeyboardTransformer implements ITransformer<ClassNode> {
         }
         setup.maxStack = Math.max(setup.maxStack, 5);
         LOG.log(System.Logger.Level.INFO, "Installed KeyboardHandler hooks");
-        return owner;
     }
 
     private static InsnList arguments(int ints) {

@@ -20,10 +20,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential cmake ninja-build pkg-config libxcb1-dev libwayland-dev wayland-protocols
-      - name: Assemble Universal JAR
+      - name: Assemble GTO JAR
         run: ./gradlew assembleMod
       - uses: actions/upload-artifact@v4
         with:
-          name: Fcitx5IMEx-Universal
-          path: build/libs/Fcitx5IMEx-Universal-*.jar
+          name: Fcitx5IMEx-GTO
+          path: build/libs/Fcitx5IMEx-GTO-*.jar
           if-no-files-found: error

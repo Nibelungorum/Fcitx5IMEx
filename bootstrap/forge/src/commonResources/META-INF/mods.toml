@@ -5,7 +5,7 @@ license="MIT"
 [[mods]]
 modId="fcitx5imex"
 version="${version}"
-displayName="Fcitx5IMEx"
+displayName="Fcitx5IMEx (GTO)"
 displayTest="IGNORE_ALL_VERSION"
 description='''Prevents Fcitx5 composition keys from reaching Minecraft on Linux.'''
 

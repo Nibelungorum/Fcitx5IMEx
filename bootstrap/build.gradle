@@ -1,15 +1,8 @@
 jar {
-    archiveBaseName = 'Fcitx5IMEx-Universal'
+    archiveBaseName = 'Fcitx5IMEx-GTO'
     destinationDirectory = rootProject.layout.buildDirectory.dir('libs')
-    manifest.attributes('Automatic-Module-Name': 'cn.howxu.fcitx5imex.bootstrap')
+    manifest.attributes('MixinConfigs': 'fcitx5imex.mixins.json')
     duplicatesStrategy = DuplicatesStrategy.FAIL
-    subprojects.each { adapter -> from adapter.sourceSets.main.output }
-    // Launchers read the outer JAR; Forge loads the embedded Common mod.
-    from(project(':common').tasks.named('processResources')) {
-        include 'META-INF/mods.toml'
-    }
-    into('META-INF/jar-jar') {
-        from project(':common').tasks.named('jar')
-        rename { 'Fcitx5IMEx-Common.jar' }
-    }
+    from project(':bootstrap:forge').sourceSets.main.output
+    from project(':common').sourceSets.main.output
 }

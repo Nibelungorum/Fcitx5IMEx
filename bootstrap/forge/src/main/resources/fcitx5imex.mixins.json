@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.howxu.fcitx5imex.bootstrap.forge.mixin",
+  "plugin": "cn.howxu.fcitx5imex.bootstrap.forge.mixin.Fcitx5IMExMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["KeyboardHandlerMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
