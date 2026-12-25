@@ -1,0 +1,24 @@
+modLoader="lowcodefml"
+loaderVersion="[47,48)"
+license="All Rights Reserved; see THIRD_PARTY_NOTICES for third-party code"
+
+[[mods]]
+modId="fcitx5imex"
+version="${version}"
+displayName="Fcitx5IMEx"
+displayTest="IGNORE_ALL_VERSION"
+description='''Prevents Fcitx5 composition keys from reaching Minecraft on Linux.'''
+
+[[dependencies.fcitx5imex]]
+modId="forge"
+mandatory=true
+versionRange="[47,48)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.fcitx5imex]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="CLIENT"

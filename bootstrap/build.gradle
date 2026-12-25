@@ -1,0 +1,11 @@
+jar {
+    archiveBaseName = 'Fcitx5IMEx-Universal'
+    destinationDirectory = rootProject.layout.buildDirectory.dir('libs')
+    manifest.attributes('Automatic-Module-Name': 'cn.howxu.fcitx5imex.bootstrap')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    subprojects.each { adapter -> from adapter.sourceSets.main.output }
+    into('META-INF/jar-jar') {
+        from project(':common').tasks.named('jar')
+        rename { 'Fcitx5IMEx-Common.jar' }
+    }
+}

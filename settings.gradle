@@ -1,0 +1,2 @@
+rootProject.name = 'Fcitx5IMEx'
+include 'common', 'bootstrap', 'bootstrap:forge'

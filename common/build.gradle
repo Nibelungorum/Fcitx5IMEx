@@ -1,0 +1,30 @@
+dependencies {
+    compileOnly('org.lwjgl:lwjgl:3.3.1') { transitive = false }
+    compileOnly('org.lwjgl:lwjgl-glfw:3.3.1') { transitive = false }
+}
+
+def nativeDir = rootProject.file('native')
+def nativeBuild = layout.buildDirectory.dir('native').get().asFile
+
+tasks.register('configureNative', Exec) {
+    inputs.file new File(nativeDir, 'CMakeLists.txt')
+    outputs.file new File(nativeBuild, 'build.ninja')
+    environment 'JAVA_HOME', System.getProperty('java.home')
+    commandLine 'cmake', '-S', nativeDir, '-B', nativeBuild, '-G', 'Ninja', '-DCMAKE_BUILD_TYPE=Release'
+}
+
+tasks.register('buildNative', Exec) {
+    dependsOn 'configureNative'
+    inputs.dir nativeDir
+    outputs.file new File(nativeBuild, 'libfcitx5imex.so')
+    commandLine 'cmake', '--build', nativeBuild
+}
+
+processResources {
+    from(tasks.named('buildNative')) { into 'native/linux-x86_64' }
+    from rootProject.file('THIRD_PARTY_NOTICES')
+    from project(':bootstrap:forge').file('src/commonResources')
+    def modVersion = project.version
+    inputs.property('version', modVersion)
+    filesMatching('META-INF/mods.toml') { expand(version: modVersion) }
+}

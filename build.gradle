@@ -1,0 +1,24 @@
+plugins { id 'base' }
+
+subprojects {
+    apply plugin: 'java'
+    group = 'cn.howxu.fcitx5imex'
+    version = rootProject.version
+    repositories {
+        maven {
+            url = 'https://maven.minecraftforge.net/'
+            content { includeGroup 'net.minecraftforge'; includeGroup 'cpw.mods' }
+        }
+        mavenCentral()
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+    }
+}
+
+tasks.register('assembleMod') {
+    group = 'build'
+    dependsOn ':bootstrap:jar'
+}
+assemble.dependsOn assembleMod
